@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOS ÑAÑOS CTM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
+            color: rgb(255, 208, 0);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(4, 0, 255, 0.3);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f8d300;
+            text-shadow: 0 0 10px rgb(252, 252, 252);
+        }
+
+        .logo span {
+            color: rgb(245, 5, 5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links li:hover {
+            color: #1303f3;
+        }
+
+        .user-section {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .user-section span {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .user-section span:hover {
+            color: #0703ec;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            padding: 40px;
+            position: relative;
+        }
+
+        .background-text {
+            position: absolute;
+            font-size: 200px;
+            font-weight: bold;
+            color: rgba(255, 0, 0, 0.05);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .title {
+            font-size: 72px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            z-index: 1;
+        }
+
+        .title .los {
+            color: white;
+        }
+
+        .title .nhanos {
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+        }
+
+        .title .ctm {
+            color: white;
+            font-size: 48px;
+        }
+
+        .description {
+            font-size: 20px;
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 40px;
+            color: #cccccc;
+            z-index: 1;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 60px;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff0000;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        .stats {
+            display: flex;
+            gap: 60px;
+            z-index: 1;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .laser-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .laser-line-1 {
+            width: 300px;
+            top: 30%;
+            left: 10%;
+            transform: rotate(-15deg);
+        }
+
+        .laser-line-2 {
+            width: 250px;
+            top: 60%;
+            right: 10%;
+            transform: rotate(15deg);
+        }
+
+        .laser-line-3 {
+            width: 200px;
+            top: 45%;
+            left: 5%;
+            transform: rotate(-30deg);
+        }
+
+        .discord-btn {
+            background: #5865F2;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+
+        .discord-btn:hover {
+            background: #4752C4;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(88, 101, 242, 0.5);
+        }
+
+        .user-section a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .ranking-section {
+            padding: 80px 40px;
+            background: #0b0b0b;
+        }
+
+        .ranking-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .ranking-header h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .ranking-header p {
+            color: #ccc;
+            font-size: 16px;
+        }
+
+        .ranking-cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .ranking-card {
+            background: #111;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            width: 250px;
+            text-align: center;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .ranking-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        .ranking-card-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff0000;
+            margin-bottom: 20px;
+        }
+
+        .ranking-card-user {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .ranking-card-info {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .bot-panel {
+            padding: 60px 40px;
+            background: #090909;
+            border-top: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        .bot-panel h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .bot-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .bot-card {
+            background: #111;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .bot-card strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .bot-value {
+            font-size: 46px;
+            color: #ff0000;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .bot-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .bot-actions input {
+            width: 100px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: #121212;
+            color: white;
+        }
+
+        .bot-actions button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: #ff0000;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .bot-actions button:hover {
+            transform: translateY(-2px);
+            background: #cc0000;
+        }
+
+        .bot-value.increment {
+            animation: incrementPulse 0.6s ease;
+            color: #00ff00;
+        }
+
+        @keyframes incrementPulse {
+            0% {
+                transform: scale(1);
+                color: #ff0000;
+            }
+            50% {
+                transform: scale(1.2);
+                color: #00ff00;
+            }
+            100% {
+                transform: scale(1);
+                color: #ff0000;
+            }
+        }
+
+        .voice-status {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .voice-status.active {
+            color: #00ff00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">LÑÑ <span>LOS ÑAÑOS CTM</span></div>
+        <ul class="nav-links">
+            <li><a href="oficiales.html">Oficiales</a></li>
+            <li><a href="ranking.html">Ranking</a></li>
+            <li><a href="postular.html">Postular</a></li>
+        </ul>
+        <div class="user-section">
+            <a href="https://discord.gg/Hwyhuu8j" target="_blank" class="discord-btn">🎮 Discord</a>
+            <a href="panel.html">Panel</a>
+            <a href="perfil.html">Cachelilvec</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="background-text">ÑAÑOS</div>
+        <div class="laser-line laser-line-1"></div>
+        <div class="laser-line laser-line-2"></div>
+        <div class="laser-line laser-line-3"></div>
+
+        <h1 class="title">
+            <span class="los">LOS </span>
+            <span class="nhanos">ÑAÑOS</span>
+            <span class="ctm"> CTM</span>
+        </h1>
+
+        <p class="description">
+            La comunidad más activa de CTR. Rankea, compite y sube de nivel junto a los mejores.
+        </p>
+
+        <div class="buttons">
+            <a class="btn btn-primary" href="ranking.html">Ver Ranking</a>
+            <a class="btn btn-secondary" href="oficiales.html">Ver Oficiales</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">MIEMBROS</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">MENSAJES</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">Top 1</div>
+                <div class="stat-label">COMUNIDAD HP</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bot-panel">
+        <h2>Bot de actividad</h2>
+        <div class="bot-stats">
+            <div class="bot-card">
+                <strong>Horas en voz</strong>
+                <div id="hoursValue" class="bot-value">0</div>
+                <div class="voice-status" id="voiceStatus">❌ Fuera de llamada</div>
+                <div class="bot-actions">
+                    <button id="addHourBtn">Añadir 1 hora</button>
+                </div>
+            </div>
+            <div class="bot-card">
+                <strong>Mensajes enviados</strong>
+                <div id="messagesValue" class="bot-value">0</div>
+                <div class="bot-actions">
+                    <input id="messageInput" type="number" min="1" value="1" />
+                    <button id="addMessageBtn">Sumar</button>
+                </div>
+            </div>
+            <div class="bot-card">
+                <strong>Reacciones recibidas</strong>
+                <div id="reactionsValue" class="bot-value">0</div>
+                <div class="bot-actions">
+                    <input id="reactionInput" type="number" min="1" value="1" />
+                    <button id="addReactionBtn">Sumar</button>
+                </div>
+            </div>
+            <div class="bot-card">
+                <strong>XP TOTAL</strong>
+                <div id="xpValue" class="bot-value">0</div>
+                <div class="bot-actions">
+                    <span>+100 XP / hora + 20 XP / mensaje + 10 XP / reacción</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(btn => btn.addEventListener('mouseover', () => btn.style.transform = 'translateY(-3px)'));
+        buttons.forEach(btn => btn.addEventListener('mouseout', () => btn.style.transform = 'translateY(0)'));
+
+        const hoursValue = document.getElementById('hoursValue');
+        const messagesValue = document.getElementById('messagesValue');
+        const reactionsValue = document.getElementById('reactionsValue');
+        const xpValue = document.getElementById('xpValue');
+        const addHourBtn = document.getElementById('addHourBtn');
+        const addMessageBtn = document.getElementById('addMessageBtn');
+        const addReactionBtn = document.getElementById('addReactionBtn');
+        const messageInput = document.getElementById('messageInput');
+        const reactionInput = document.getElementById('reactionInput');
+
+        let hours = 0;
+        let messages = 0;
+        let reactions = 0;
+        let xp = 0;
+
+        function updateStats() {
+            hoursValue.textContent = hours;
+            messagesValue.textContent = messages;
+            reactionsValue.textContent = reactions;
+            xpValue.textContent = xp;
+        }
+
+        function addHours(amount = 1) {
+            hours += amount;
+            xp += amount * 100;
+            updateStats();
+        }
+
+        function addMessages(amount = 1) {
+            messages += amount;
+            xp += amount * 20;
+            updateStats();
+        }
+
+        function addReactions(amount = 1) {
+            reactions += amount;
+            xp += amount * 10;
+            updateStats();
+        }
+
+        addHourBtn.addEventListener('click', () => addHours(1));
+        addMessageBtn.addEventListener('click', () => addMessages(Number(messageInput.value) || 1));
+        addReactionBtn.addEventListener('click', () => addReactions(Number(reactionInput.value) || 1));
+
+        setInterval(() => addHours(1), 5000);
+
+        updateStats();
+    </script>
+</body>
+</html>
